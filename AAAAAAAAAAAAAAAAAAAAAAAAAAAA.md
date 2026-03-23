@@ -161,14 +161,9 @@ Une fois la configuration terminée, nous pouvons redémarrer fail2ban avec `sud
 ***
 
 ## Mise en place de l’authentification SSH par clé : 
-Pour garder la clef sur Windows, un tutoriel très complet est disponible sur le site d'[OVH](https://help.ovhcloud.com/csm/fr-dedicated-servers-creating-ssh-keys?id=kb_article_view&sysparm_article=KB0043385). et pour lier cette clef à votre VPS, il vous suffit juste de coller cette ligne super compliquée après la ligne qui vous permet de vous connecter à votre VPS :
-`type <le chemin d'acces vers votre fichier .pub> | <votre connection SSH> "mkdir -p ~/.ssh && chmod 700 ~/.ssh && cat >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys"`  
-Ex : 
-```sh
-type "C:\Users\wills\.ssh\id_ed25519.pub" | ssh -p 5678 debian@1.1.1.1 "mkdir -p ~/.ssh && chmod 700 ~/.ssh && cat >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys"
-```
+La première chose à faire est de générer notre clé sur l'ordinateur physique grâce à `ssh-keygen -t rsa -b 4096 -a 100`. Ensuite, cette clef, nous devons la copier et pour cela nous pouvons ouvrir le fichier `.pub` qui se trouve dans le répertoire `/.ssh/` pour y copier la clef.
 
-Après cela, nous pouvons désactiver le mdp en nous rendant dans le fichier de configuration de SSH (ENCORE) `sudo nano /etc/ssh/sshd_config` et mettre le `PasswordAuthentication` sur **no**. On redémarre `sudo systemctl restart ssh` tout ça sans oublier de tester avant de se déconnecter.
+Une fois la clef en notre possession, nous pouvons **la mettre dans notre VPS**. Pour cela, nous devons nous rendre dans le `~/.ssh/authorized_keys` de l'utilisateur où nous voulons mettre la clef et la coller. C'est bon maintenant, nous pouvons nous connecter avec la clef SSH. Nous pouvons donc désactiver la connexion par mots de passe.
 
 ***
 
